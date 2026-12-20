@@ -21,38 +21,47 @@ Install the plugin for your host or copy complete skill folders.
 
 ## Install
 
-The marketplace and plugin both use `bipinpaul-engineering-skills`.
-After installation, try this in a new session.
+Choose one method for your agent. The `bipinpaul-engineering-skills` plugin
+includes seven skills and their references. Other plugins and developer tools
+are installed separately. After installation, try this in a new session.
 
 ```text
 Use engineering-guidelines to discuss adding retries to an invoice export.
 What would we need to check to prevent duplicate deliveries?
 ```
 
+For the full workflow, see the [core recommendations](#core-recommendations).
+Add [technology-specific skills](#technology-specific-recommendations) and
+[external tools](#external-tooling) only for work that uses them.
+
 ### Claude Code and Claude Desktop
+
+In [Claude Code](https://code.claude.com/docs/en/discover-plugins), enter
+these commands in the interactive prompt.
 
 ```text
 /plugin marketplace add iAmBipinPaul/engineering-skills
 /plugin install bipinpaul-engineering-skills@bipinpaul-engineering-skills
 ```
 
+In a local Claude Code session in [Claude Desktop](https://code.claude.com/docs/en/desktop#install-plugins),
+open the plugin browser from **+** next to the prompt. Add the GitHub
+marketplace above and install `bipinpaul-engineering-skills`.
+
 ### GitHub Copilot
 
-In VS Code, add the repository to the marketplace list in `settings.json`,
-then install the plugin from the plugin browser.
+In [VS Code](https://code.visualstudio.com/docs/agent-customization/agent-plugins#_configure-plugin-marketplaces),
+open **Agent Customizations → Browse → Configure Marketplaces → Add Marketplace**.
+Enter `iAmBipinPaul/engineering-skills`, then return to **Browse** and install
+`bipinpaul-engineering-skills`. You can also append the repository to
+`chat.plugins.marketplaces` in `settings.json`.
 
-```jsonc
-"chat.plugins.marketplaces": ["iAmBipinPaul/engineering-skills"]
-```
-
-In Copilot CLI, run these commands.
-
-```text
-/plugin marketplace add iAmBipinPaul/engineering-skills
-/plugin install bipinpaul-engineering-skills
-```
+In an interactive [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing)
+session, use the same two `/plugin` commands as [Claude Code](#claude-code-and-claude-desktop).
 
 ### OpenAI Codex
+
+With the [Codex CLI](#external-tooling), run these commands in a terminal.
 
 ```sh
 codex plugin marketplace add iAmBipinPaul/engineering-skills
@@ -61,13 +70,19 @@ codex plugin add bipinpaul-engineering-skills@bipinpaul-engineering-skills
 
 ### Cursor
 
-Use **Add Skills Marketplace** with the
-[repository URL](https://github.com/iAmBipinPaul/engineering-skills).
-Enable `bipinpaul-engineering-skills` under **Settings → Skills**.
+To install the skill folders for Cursor, run the [Vercel `skills` CLI](#other-agent-skills-hosts)
+in the project and choose the skills you want.
+
+```sh
+npx skills@latest add iAmBipinPaul/engineering-skills -a cursor
+```
 
 ### Other Agent Skills hosts
 
-With the Vercel `skills` CLI, choose the skills and agent at the prompts.
+For [supported agents](https://github.com/vercel-labs/skills#quick-start),
+use the Vercel `skills` CLI. Install [Node.js](https://nodejs.org/en/download)
+22.20 or later with npm, plus [Git](#external-tooling). Run this in your project
+and select the skills and agent. The default scope is the current project.
 
 ```sh
 npx skills@latest add iAmBipinPaul/engineering-skills
@@ -79,11 +94,138 @@ For a manual install, clone the repository.
 git clone https://github.com/iAmBipinPaul/engineering-skills.git
 ```
 
-Copy the individual skill folders under `skills/engineering/` and `skills/misc/`
+Copy individual folders from `skills/engineering/` and `skills/misc/`
 into your [agent’s skills directory](https://agentskills.io/clients).
-Keep each `SKILL.md` with its `references/` folder if present. Include
-`task-orchestration` and `engineering-guidelines` for software work.
-See [Dependencies and wrappers](#dependencies-and-wrappers) for optional tools.
+Keep each `SKILL.md` with its supporting files. Include `task-orchestration`
+with every workflow, `engineering-guidelines` for software work and
+`grill-with-docs-for-review` for automatic design checks.
+
+## Dependencies and wrappers
+
+Add each skill family once per agent to avoid duplicates.
+Use the **source** and **plugin ID** in the recommendations below. Register
+a source once, then install only the plugins you need. You can also
+[start without a specialist](#when-a-skill-is-missing).
+
+| Host | Add the source | Install a plugin |
+| --- | --- | --- |
+| Claude Code or Copilot CLI, in chat | `/plugin marketplace add SOURCE` | `/plugin install ID` |
+| [Codex CLI](https://developers.openai.com/codex/cli/reference/), in a terminal | `codex plugin marketplace add SOURCE` | `codex plugin add ID` |
+| Claude Desktop or VS Code | Add the source in the plugin browser as described [above](#install). | Select the plugin named before `@` in that marketplace. |
+
+Replace `SOURCE` and `ID` with the values in your chosen row. For Cursor or
+another [supported host](#other-agent-skills-hosts), use
+`npx skills@latest add SOURCE` and select the individual skills. For manual
+installs, follow the linked project’s instructions. Start a fresh session and
+check the agent’s skill picker.
+
+### Core recommendations
+
+| Why add it | Source | Plugin ID |
+| --- | --- | --- |
+| For Karpathy’s original guidance on focused changes and verification. | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | `andrej-karpathy-skills@karpathy-skills` |
+| For Matt Pocock’s design interviews, domain modeling, test-first development and review. | [mattpocock/skills](https://github.com/mattpocock/skills) | `mattpocock-skills@mattpocock` |
+
+**Andrej Karpathy’s guidelines.** The engineering wrapper looks for the
+`karpathy-guidelines` skill. If it is unavailable, the agent says so and
+uses the [local principles](skills/engineering/engineering-guidelines/SKILL.md#apply-the-principles-within-the-task).
+If you install the skill manually, copy the `karpathy-guidelines` folder
+with its `SKILL.md`. A project `CLAUDE.md` alone does not register that skill.
+
+**Matt Pocock’s skills.** The agent can select specialists such as `grilling`,
+`domain-modeling`, `tdd` and `code-review` when relevant. You start Matt’s
+native commands below by name. Our wrappers can perform the work directly
+using project conventions and available guidance. For Matt’s own workflows,
+invoke `setup-matt-pocock-skills` as described in his [per-project setup](https://github.com/mattpocock/skills#installation-30-second-setup).
+See [when Matt’s other skills help](#when-matts-other-skills-help).
+
+| Local wrapper | Matt’s user-invoked command | What the wrapper does |
+| --- | --- | --- |
+| `grill-with-docs-for-review` | `grill-with-docs` | Reuse settled decisions and write agreed docs only within scope. |
+| `spec-to-existing-issue` | `to-spec` | Use the project template and keep drafts separate from published issues. |
+| `tickets-to-existing-spec` | `to-tickets` | Assess whether a split helps and get approval for the breakdown. |
+| `implement-for-local-review` | `implement` | Verify the selected stage and leave the changes uncommitted for review. |
+
+### Technology-specific recommendations
+
+Choose by task. For example, start with the data plugin for an EF Core
+query review. Add diagnostics if you also need to investigate runtime behavior.
+
+| Work and example skill | Source | Plugin ID |
+| --- | --- | --- |
+| ASP.NET Core request validation with `dotnet-webapi` | [dotnet/skills](https://github.com/dotnet/skills/tree/main/plugins/dotnet-aspnetcore) | `dotnet-aspnetcore@dotnet-agent-skills` |
+| Blazor UI and data loading with `author-component` or `fetch-and-send-data` | [dotnet/skills](https://github.com/dotnet/skills/tree/main/plugins/dotnet-blazor) | `dotnet-blazor@dotnet-agent-skills` |
+| EF Core query reviews with `optimizing-ef-core-queries` | [dotnet/skills](https://github.com/dotnet/skills/tree/main/plugins/dotnet-data) | `dotnet-data@dotnet-agent-skills` |
+| Runtime analysis with `analyzing-dotnet-performance` or `dotnet-trace-collect` | [dotnet/skills](https://github.com/dotnet/skills/tree/main/plugins/dotnet-diag) | `dotnet-diag@dotnet-agent-skills` |
+| Test design with `code-testing` or runner issues with `run-tests` | [dotnet/skills](https://github.com/dotnet/skills/tree/main/plugins/dotnet-test) | `dotnet-test@dotnet-agent-skills` |
+| AppHost startup, readiness and restarts with `aspire-orchestration` | [microsoft/aspire-skills](https://github.com/microsoft/aspire-skills) | `aspire@aspire-skills` |
+
+For example, install the data plugin from the [.NET marketplace](https://github.com/dotnet/skills)
+in Claude Code or Copilot CLI with these two prompts.
+
+```text
+/plugin marketplace add dotnet/skills
+/plugin install dotnet-data@dotnet-agent-skills
+```
+
+For Codex, run these in a terminal instead.
+
+```sh
+codex plugin marketplace add dotnet/skills
+codex plugin add dotnet-data@dotnet-agent-skills
+```
+
+For Aspire, the `aspire` plugin provides lifecycle guidance. The
+[build workflow](skills/engineering/engineering-guidelines/references/dotnet-build-and-run.md#start-or-update-an-aspire-application)
+uses the project’s AppHost instructions when the lifecycle skill is missing.
+See [external tooling](#external-tooling) to install the Aspire CLI.
+
+### External tooling
+
+Check the target project’s instructions and existing installations first.
+A design discussion can start without a local build environment.
+
+| Task | What to install or connect |
+| --- | --- |
+| Clone a repository, inspect history or review a diff | Choose your OS on the [Git installation page](https://git-scm.com/install/), follow the installer or package manager steps and check `git --version`. |
+| Read or publish issues | Connect your agent’s tracker integration to the target project. For GitHub, you can instead [install GitHub CLI](https://cli.github.com/) for your OS, run [`gh auth login`](https://cli.github.com/manual/gh_auth_login) and check `gh auth status`. Drafting from supplied information needs no tracker access. |
+| Use the Codex commands or `update-codex-skills` | Choose your platform in the [Codex CLI guide](https://developers.openai.com/codex/cli/) or use `npm install -g @openai/codex` with Node.js and npm. Run `codex` to sign in. Check `codex plugin --help` in a terminal. |
+| Build or test .NET code | Download the [.NET SDK](https://dotnet.microsoft.com/en-us/download) matching the project’s `global.json` or documented version. Install it for your OS and architecture, then check `dotnet --list-sdks`. The [invoice example](#check-workflow-changes) uses .NET 11. |
+| Run an Aspire app | If the project pins the [Aspire CLI](https://aspire.dev/get-started/install-cli/), run `dotnet tool restore`. Otherwise, you can install it globally with the .NET SDK using `dotnet tool install -g Aspire.Cli`. For container resources, also [install a container runtime](https://aspire.dev/get-started/prerequisites/). |
+
+**Rider build integration (optional).** [Install Rider](https://www.jetbrains.com/help/rider/Installation_guide.html)
+with JetBrains Toolbox or the standalone installer and open the intended
+solution. For an MCP-compatible agent and Rider 2025.2 or later, open
+[Settings → AI → MCP Server](https://www.jetbrains.com/help/rider/mcp-server.html).
+Review the requested access, enable the server and use **Auto-Configure**
+for your client or follow the manual setup. Restart the client and check
+that it can build the correct checkout. If no suitable integration is available,
+use the project’s normal CLI build.
+
+**C# formatting.** Follow the project’s cleanup procedure first. If it uses
+`csharp-style` or has no specified formatter, check the
+[C# style workflow](skills/engineering/engineering-guidelines/references/csharp-style.md).
+If the repository already pins the tools, run `dotnet tool restore` and
+keep its existing configuration.
+
+For a new setup, follow the project’s approval rules. Create a local tool
+manifest with `dotnet new tool-manifest` only if one is missing. This example
+uses [BipinPaul.DotNet.CodeStyle 1.0.13](https://www.nuget.org/packages/BipinPaul.DotNet.CodeStyle/1.0.13),
+which targets .NET 10. Use a compatible project-approved version.
+
+```sh
+dotnet tool install --local BipinPaul.DotNet.CodeStyle --version 1.0.13
+```
+
+When adopting the default configuration, review
+[what initialization changes](https://github.com/iambipinpaul/BipinPaul.DotNet.CodeStyle#use)
+before running `dotnet tool run csharp-style -- init`. It can update build
+settings, agent instructions and style rules. Check the solution’s
+`ReorderOnly` profile and the `JetBrains.ReSharper.GlobalTools` version in
+the tool manifest. The [ReSharper CLI 2026.2.3.1](https://www.nuget.org/packages/JetBrains.ReSharper.GlobalTools/2026.2.3.1)
+used by this example targets .NET 8. Check `dotnet --list-runtimes` for the
+runtimes your tools require. Run `dotnet tool restore`, then preview the file
+selection with `dotnet tool run csharp-style -- run --list`.
 
 ## Update installed skills
 
@@ -104,11 +246,10 @@ repository and copy the updated folders.
 
 ## How the workflow works
 
-Start a discussion with `engineering-guidelines`, the wrapper around
-the original Karpathy skill. It loads Karpathy and `task-orchestration` together.
-The other workflow skills reuse that guidance and the decisions already made.
-No global instruction change is needed when you use the wrapper. Install its
-dependencies first; see [Dependencies and wrappers](#dependencies-and-wrappers).
+Start a discussion with `engineering-guidelines`. It loads `task-orchestration`
+and applies Karpathy’s guidance, using the local fallback when needed.
+Later workflows reuse that guidance and earlier decisions. No global
+instruction change is needed. See [Dependencies and wrappers](#dependencies-and-wrappers).
 
 The wrapper puts reliable behavior and human understanding first. Choose simple
 names that tell a maintainer what each value means. Keep related steps together
@@ -137,15 +278,9 @@ and a test with another tenant. A delivery retry calls for a
 [recovery check](skills/engineering/engineering-guidelines/references/production-readiness.md)
 for a request that succeeded before its response was lost.
 
-The optional [data, diagnostics and testing specialists](skills/engineering/engineering-guidelines/references/dotnet-quality.md)
-come from the [dotnet/skills](https://github.com/dotnet/skills) marketplace.
-With that marketplace configured in Codex, install the plugins you need.
-
-```text
-codex plugin add dotnet-data@dotnet-agent-skills
-codex plugin add dotnet-diag@dotnet-agent-skills
-codex plugin add dotnet-test@dotnet-agent-skills
-```
+See the [data, diagnostics and testing guide](skills/engineering/engineering-guidelines/references/dotnet-quality.md)
+for specialist selection and the [installation table](#technology-specific-recommendations)
+for the corresponding plugins.
 
 For a performance change, ask for comparable measurements. For a test run,
 check which tests actually executed on each required target. A filter that
@@ -289,8 +424,8 @@ that covers those actions.
 ### How the agents divide the work
 
 This starts during discussion and exploration. The `engineering-guidelines`
-wrapper loads the orchestrator and original Karpathy guidance before substantive
-work. Later skills reuse guidance already loaded or being loaded, so they do
+wrapper loads the orchestrator and applies Karpathy’s principles before
+substantive work. Later skills reuse guidance already loaded or being loaded, so they do
 not start a loading loop or duplicate the execution strategy and model-use report.
 
 ```text
@@ -548,30 +683,6 @@ dotnet test tests/dotnet/InvoiceChecks.csproj
   question. Checks that remain failed or blocked are reported explicitly, with
   a request for the details or approval needed to continue; they are not marked
   as passed.
-
-### Dependencies and wrappers
-
-Install `task-orchestration` with every task-specific skill and with
-`engineering-guidelines`. The orchestrator's software route also needs the
-engineering wrapper. Either shared skill can be the entry point; each loads the
-other only when it is neither loaded nor being loaded. The engineering wrapper
-then applies the upstream Karpathy guidance. Both shared skills ship in this
-plugin. For a manual install, include `grill-with-docs-for-review` alongside
-the shared skills to use the automatic design check.
-
-| Plugin skill | Related upstream skills | How the plugin skill works |
-| --- | --- | --- |
-| `engineering-guidelines` | `karpathy-guidelines` and [task-specific Matt skills](#when-matts-other-skills-help) when relevant | [Offer relevant missing skills](#when-a-skill-is-missing) and use local guidance where sufficient. |
-| `grill-with-docs-for-review` | `grilling`, `domain-modeling`, and the separate `grill-with-docs` command | Check the open decision and record agreed terms or decisions when local edits are in scope. |
-| `spec-to-existing-issue` | `to-spec` | Use the project's issue template or the local spec format. |
-| `tickets-to-existing-spec` | `to-tickets` | Assess the split, propose stages, and publish the approved breakdown. |
-| `implement-for-local-review` | `implement`, `code-review`, relevant technology skills | Implement the agreed stage and review its full local diff. |
-
-Install [Matt Pocock's skills](https://github.com/mattpocock/skills) and the [Karpathy guidance](https://github.com/multica-ai/andrej-karpathy-skills)
-separately for their full workflows. Matt's `grill-with-docs`, `to-spec`,
-`to-tickets`, and `implement` are user-invoked commands. The plugin
-wrappers cover these tasks directly and can bring in skills that allow
-automatic use. Your host's skill picker shows the names to use.
 
 ## Layout
 
