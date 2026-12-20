@@ -1,7 +1,7 @@
 {
   "name": "bipinpaul-engineering-skills",
   "description": "Agent Skills for software design, specifications, implementation, review, task orchestration and Codex skill updates.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Bipin Paul"
   },

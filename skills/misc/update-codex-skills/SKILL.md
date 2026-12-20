@@ -9,6 +9,12 @@ Use the CLI for the user's active Codex home. In Windows PowerShell, use
 `codex.cmd` if execution policy blocks the `codex` PowerShell shim. The refresh
 needs access to the configured Git sources and write access to the Codex home.
 
+At entry, use `task-orchestration` for summary writing only. If unavailable,
+name it, report its status once and continue with a plain summary. For a
+missing copy, link [Bipin Paul’s plugin setup](https://github.com/iAmBipinPaul/engineering-skills#install).
+For a disabled plugin, give verified enable steps. Keep the update scope
+unchanged. An uninstalled target is a result to report.
+
 ## Choose what to update
 
 Read `codex plugin list --json` for installed IDs, versions, and enabled state.
@@ -75,7 +81,6 @@ codex.cmd plugin marketplace upgrade dotnet-agent-skills -c "marketplaces.dotnet
   also updates excluded skills, leave those installations alone and explain
   the limitation. Verify the result against its recorded source. Report a
   standalone installation with missing provenance or no supported update path.
-- Follow the writing guidance in `task-orchestration` for the update summary.
-  Report version changes, sources that were already current, and anything you
+- Report version changes, sources that were already current and anything you
   could not update or verify. Mention whether the current session needs to be
   reopened to see the updated skills.

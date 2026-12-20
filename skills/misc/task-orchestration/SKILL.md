@@ -38,20 +38,32 @@ Keep the requested phase intact. During discussion, investigate facts and presen
 
 ## Handle missing skills
 
-Check relevant skills during planning and when new work calls for different
-expertise. Use available skills within their invocation rules. Skip optional
-extras quietly. When a missing skill would materially improve a specific
-decision or check, offer it before that work starts.
+At entry, check the shared skills the workflow calls for. As soon as the
+task is clear, include specialists that materially help a specific decision
+or check. Revisit the selection as the work changes. Give no setup notice
+when those skills can load or for unrelated skills and tools.
 
-- Check installation, enabled state and invocation rules first. Exclude
-  user-only commands and policy-restricted skills from offers. Verify the
-  skill and its owning plugin in a trusted, configured marketplace before
-  offering to enable a disabled plugin or install a missing one. If a
-  lookup fails, skip the offer and explain any relevant limitation.
-- Workers report gaps to the main agent. Ask one question for all known
-  options that still need approval. List each plugin once with its source,
-  action and the skills that would help. Explain the benefit and offer all,
-  selected or none. For a required skill, explain what would stay blocked.
+- Check the host catalog and invocation rules. For an absent entry, check
+  installed plugin manifests, enabled state and standalone copies.
+  Leave user-only commands to the user and respect policy restrictions.
+  Mention these limits only if they affect the result. If a lookup fails,
+  report the uncertainty. None of these cases proves a skill is missing.
+- Before the affected work, give one short notice for newly identified
+  gaps, even when a fallback exists. Name each skill, its status and why
+  it matters. Say what can proceed using a fallback or exactly which step
+  is blocked. Workers report gaps to the main agent, who groups them by
+  plugin. Keep setup advice out of drafts and issues.
+- Name the verified provider. For a missing skill, give the host’s install
+  command or a trusted setup link. For a disabled plugin, give verified
+  steps to enable it. Use [this plugin’s setup](https://github.com/iAmBipinPaul/engineering-skills#install)
+  for missing shared skills and the [provider and host guide](https://github.com/iAmBipinPaul/engineering-skills#dependencies-and-wrappers)
+  for external skills. If the host or command is uncertain, link the
+  relevant instructions. Never guess a source or command.
+- Offer to act only after verifying the skill and owner in a trusted,
+  configured marketplace and confirming the host supports the action.
+  Skip offers for user-only, restricted or unverified skills. Ask one question
+  for all options still needing approval. List each plugin once with its
+  source, action and selected skills. Offer all, selected or none.
 - Install or enable only what the user explicitly authorizes. Reuse existing
   approval and respect restrictions. Track each plugin's pending, approved
   or declined status across stages and workers. Do not ask again about the

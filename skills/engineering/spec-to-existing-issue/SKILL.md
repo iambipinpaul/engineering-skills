@@ -11,7 +11,12 @@ the publishing rules below, the repository's instructions, and the user's scope.
 The existing skill name remains available for compatibility. Existing issues
 remain the default target; the new-issue path requires a request to create one.
 
-Apply `task-orchestration` for execution and skill-loading choices and `engineering-guidelines` for scope, simplicity, and verification. Use `engineering-guidelines` in planning mode; this workflow does not start implementation.
+Apply `task-orchestration` for execution and `engineering-guidelines` for
+scope, simplicity and verification. Stay in planning mode.
+If either skill is unavailable, use the other’s guidance to report it.
+If both are unavailable, name them once up front, explain their roles
+and link [Bipin Paul’s plugin setup](https://github.com/iAmBipinPaul/engineering-skills#install)
+for missing copies. Use the project template and the planning steps below.
 
 ## Establish the target and source
 

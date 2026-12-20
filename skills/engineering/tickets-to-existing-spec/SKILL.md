@@ -8,7 +8,12 @@ description: Assess whether an existing issue needs smaller stages. Propose revi
 Plan stages from the parent specification. Follow the approval and publishing
 rules below, the repository's instructions, and the user's scope.
 
-Apply `task-orchestration` for execution choices and `engineering-guidelines` for scope, simplicity, and verification. Use `engineering-guidelines` in planning mode; this workflow does not start implementation.
+Apply `task-orchestration` for execution and `engineering-guidelines` for
+scope, simplicity and verification. Stay in planning mode.
+If either skill is unavailable, use the other’s guidance to report it.
+If both are unavailable, name them once up front, explain their roles
+and link [Bipin Paul’s plugin setup](https://github.com/iAmBipinPaul/engineering-skills#install)
+for missing copies. Use the parent specification and the planning steps below.
 
 ## 1. Read the specification and existing work
 

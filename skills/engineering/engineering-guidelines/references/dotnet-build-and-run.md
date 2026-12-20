@@ -48,11 +48,12 @@ outputs exist. After further source changes, rebuild before reusing outputs.
 
 ## Start or update an Aspire application
 
-Apply the installed Aspire lifecycle skill and repository AppHost instructions
-for session discovery, ownership, exact-target start/stop, worktree isolation,
-environment, launch profiles, secrets, readiness, and cleanup. Resolve the skill
-by name; if unavailable, use established repository guidance and report any
-essential lifecycle capability that remains missing.
+For lifecycle work, check for `aspire-orchestration` from the `aspire`
+plugin before touching a session. Apply it alongside the repository’s AppHost
+instructions for session discovery, ownership, exact-target start/stop,
+worktree isolation, environment, launch profiles, secrets, readiness and
+cleanup. If unavailable, apply **Handle missing skills**, use established
+repository guidance and pause any step that lacks essential lifecycle checks.
 
 1. Inspect the selected AppHost and its existing session before building. Use
    its existing resource graph and project references to identify every output

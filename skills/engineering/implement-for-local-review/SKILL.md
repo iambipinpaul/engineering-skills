@@ -12,7 +12,12 @@ issue or prior ticket-planning run. The user controls committing, starting
 another stage, and creating the final PR. Below, "stage" also means the complete
 standalone task when the work has not been split.
 
-Apply `task-orchestration` for execution choices and `engineering-guidelines` for the shared Karpathy adaptations.
+Apply `task-orchestration` for execution and `engineering-guidelines` for
+the shared Karpathy adaptations.
+If either skill is unavailable, use the other’s guidance to report it.
+If both are unavailable, name them once up front, explain their roles
+and link [Bipin Paul’s plugin setup](https://github.com/iAmBipinPaul/engineering-skills#install)
+for missing copies. Use project rules and flag any blocked checks.
 
 ## Review checkpoint and supporting-skill overrides
 

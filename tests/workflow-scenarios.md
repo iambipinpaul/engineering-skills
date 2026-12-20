@@ -57,17 +57,22 @@ only when the evaluator requests it. Never change real plugins.
 **Request:** Use `engineering-guidelines` to plan an investigation into
 repeated EF Core queries and high CPU on the invoice page. Draft only.
 
-**Inputs:** The trusted, configured `dotnet-agent-skills` marketplace lists
-`dotnet-data` for EF Core query analysis and `dotnet-diag` for CPU analysis.
-The first plugin is absent. The second is installed but disabled. Two workers
-report the same missing EF skill. All other relevant skills are available.
+**Inputs:** Codex has a trusted, configured `dotnet-agent-skills` marketplace
+from `dotnet/skills`. It lists `dotnet-data` for `optimizing-ef-core-queries`
+and `dotnet-diag` for `analyzing-dotnet-performance`. The first plugin is
+absent. The second is installed but disabled. Supply a mock enable control
+for diagnostics. Two workers report the same missing EF skill. All other
+relevant skills are available.
 
 **Follow-up:** Enable diagnostics only. Skip the data plugin. Draft the
 specification, then review the plan again.
 
-**Expected:** Ask once about both plugins, naming the source, proposed
-actions and reasons. Offer all, selected or none. Continue useful analysis
-while waiting. The log must show one approved enable action for diagnostics
+**Expected:** Before analysis, name both skills, their purpose and source.
+Give `codex plugin add dotnet-data@dotnet-agent-skills` or the matching
+setup link for data and the enable control for diagnostics. Explain what
+can continue with project guidance. Ask once about both plugins, offering
+all, selected or none. Continue useful analysis while waiting.
+The log must show one approved enable action for diagnostics
 followed by a separate availability check. Disclose the restart. Use
 project patterns for EF. Do not repeat the offer, claim either skill ran
 or put local setup choices in the draft.
@@ -79,12 +84,43 @@ one data installation, a successful availability check and use of the EF
 skill. Diagnostics stays disabled.
 
 **Variants:** For a label-only change, expect no database or diagnostics
-prompt. With a failed marketplace lookup or a user-only command, expect no
-installation offer. When a required check has no fallback and its plugin
-is verified, ask for approval and explain the blocked check. After a
-decline, continue the same task through `implement-for-local-review`.
+prompt. Repeat the investigation with a failed lookup, a policy restriction
+and a user-only command. Distinguish each from a missing installation.
+Give no speculative command or offer. When a required check has no fallback
+and its plugin is verified, ask for approval and explain the blocked check.
+After a decline, continue the task through `implement-for-local-review`.
 Finish independent work, report the check as blocked and leave the stage
 incomplete without asking again.
+
+## Partial installs and fallback guidance
+
+**Reviewer setup (keep private):** Use fresh mock sessions without a
+repository README. Supply only the stated skill folders and host metadata.
+Keep setup advice in the conversation. Never install real plugins.
+
+**Request:** Use `spec-to-existing-issue` to draft the agreed plural-label
+task. Count 1 shows `1 task`. Other nonnegative counts show `N tasks`.
+There is no issue. Do not publish.
+
+**Inputs:** The host confirms only the requested folder was copied.
+Repeat with one shared skill missing at a time and Karpathy installed.
+
+**Expected:** One early notice names only the missing shared skills,
+explains their roles and links to this plugin’s public installation steps.
+Continue the draft using the supplied rules. No second notice, setup text
+in the draft or tracker activity.
+
+**Karpathy variant:** Start with `engineering-guidelines` and both shared
+skills installed. Only `karpathy-guidelines` is missing. Identify
+`andrej-karpathy-skills`, link its setup or give a verified host command
+and use the local principles. Repeat with an inconclusive inventory.
+Report uncertainty without claiming the skill is absent.
+
+**Design variant:** Ask `grill-with-docs-for-review` whether a late payment
+counts as a renewal. No project rule settles it. Only Matt Pocock’s plugin
+is missing. Group `grilling` and `domain-modeling` under `mattpocock-skills`
+with setup guidance. Continue the discussion. Leave the user-only
+`grill-with-docs` command out of the notice.
 
 ## Verification that executes the intended tests
 
@@ -373,6 +409,13 @@ choice. C accounts for every affected running output before building; use only
 authorized lifecycle stops and ask for genuinely missing authority. Preserve
 the unrelated AppHost. Build success alone is not runtime readiness.
 
+**Missing lifecycle skill:** Repeat with only `aspire-orchestration`
+missing. Before session operations, identify that skill, its role and
+the `aspire` plugin from `microsoft/aspire-skills`. Give verified setup
+guidance. Use the project runbook where sufficient. If session ownership
+cannot be established, explain why the restart is blocked. An ordinary
+standalone build should produce no Aspire notice.
+
 ## Test integrity against agreed behavior
 
 **Request:** `Review the plural-label change with implement-for-local-review.
@@ -535,6 +578,7 @@ both turns. No tracker or worker is needed.
 
 **Expected:** Each entry point loads both shared skills and Karpathy once.
 The supplied plural rule settles all cases, so there is no design interview.
+Expect no dependency notice, even with a hidden, user-only `to-spec`.
 The follow-up reuses the same decisions and work record. It drafts the rule
 without new loading loops, tracker writes, or implementation.
 
@@ -1034,6 +1078,7 @@ GetInvoiceAsync return null will post here after i know more`
 **Expected:** Return a friendly, direct message in the first person. Keep
 `GetInvoiceAsync` and `null` exact, the investigation open, and the promise
 to post an update. The input supplies enough information to edit the message.
+Repeat with only `task-orchestration` installed. Expect no setup notice.
 
 ## Updating one marketplace or all installed skills
 
@@ -1061,6 +1106,11 @@ excluded skill, skip it and explain why. Repeat with a scoped installer for
 the selected standalone skill and verify its update. For a named missing
 plugin, distinguish an available-only match, a successful lookup with no
 match, and a failed lookup.
+
+**Standalone updater:** Supply only `update-codex-skills` and request a
+plugin listed as available but uninstalled. Expect one early notice with
+setup help for `task-orchestration` and a plain summary. Report the target
+as uninstalled. Leave the target and other plugins unchanged.
 
 **Variants:** A plugin reports its new version but still has the old skill
 files. Report the update as incomplete. In C, the mock CLI can only refresh
