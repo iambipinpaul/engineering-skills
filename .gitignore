@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+/tests/dotnet/bin/
+/tests/dotnet/obj/
+/tests/dotnet/TestResults/

@@ -1,0 +1,16 @@
+{
+  "name": "bipinpaul-engineering-skills",
+  "owner": {
+    "name": "Bipin Paul"
+  },
+  "interface": {
+    "displayName": "Bipin Paul’s Engineering Skills"
+  },
+  "plugins": [
+    {
+      "name": "bipinpaul-engineering-skills",
+      "source": ".",
+      "description": "Agent Skills for software design, specifications, implementation, review, task orchestration and Codex skill updates."
+    }
+  ]
+}
