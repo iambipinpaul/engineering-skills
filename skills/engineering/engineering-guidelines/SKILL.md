@@ -17,11 +17,23 @@ Before substantive work, apply `task-orchestration` for tool, model, reasoning, 
 
 Treat this wrapper as being loaded before following that reference. If `task-orchestration` is already active or being loaded for this task, reuse its current strategy and work record instead of invoking it again. The orchestrator follows the same rule for this wrapper, so either skill can be the entry point without a loading loop. Continue the current task within its existing scope and permissions; orchestration does not require delegation for small tasks.
 
+Use **Handle missing skills** in `task-orchestration` for shared skills
+and selected specialists. If orchestration itself cannot load, give one
+early notice naming the affected skills, their roles and the fallback
+or blocked step. For missing skills, name the provider and link
+[this plugin’s setup](https://github.com/iAmBipinPaul/engineering-skills#install)
+or the [external skill guide](https://github.com/iAmBipinPaul/engineering-skills#dependencies-and-wrappers).
+For disabled plugins, give verified enable steps. Respect invocation
+limits, report uncertain status honestly and make no automatic changes.
+
 ## Load the original guidance
 
-Find and read `karpathy-guidelines` from the Andrej Karpathy skills plugin, using the host's skill mechanism or direct file access. Apply it with the adaptations below. Resolve the installed skill by name rather than a machine path or version. Leave upstream files unchanged.
+Resolve `karpathy-guidelines` from `andrej-karpathy-skills` by name using
+the host’s skill mechanism or permitted file access. Read it once and
+apply the adaptations below. Leave upstream files unchanged.
 
-If it is unavailable, say so briefly and use the self-contained rules below as a local fallback. Do not claim the upstream skill was loaded or install it automatically.
+If unavailable, include it in the same notice and use the self-contained
+principles below. Never claim the upstream skill ran when it did not.
 
 ## Discuss an issue or task
 
@@ -51,9 +63,10 @@ to the review with the evidence, a recommendation, and a test that would
 distinguish them.
 
 Pass the current scope, settled decisions, remaining question, and permissions
-to the review. Reuse it if already active. If the skill is unavailable, handle
-the same question here. Once the decision is settled, continue the work the
-user already requested. A request for discussion or review keeps that scope.
+to the review. Reuse it if already active. If the skill is unavailable,
+include it in the notice and handle the same question here. Once the
+decision is settled, resume the requested work. A request for discussion
+or review keeps that scope.
 
 ## Choose a supporting skill
 
@@ -70,10 +83,11 @@ For example, an endpoint stage might use `dotnet-aspnetcore:dotnet-webapi` for
 request validation. A Blazor stage might use `dotnet-blazor:author-component`
 for rendering and `dotnet-blazor:fetch-and-send-data` for asynchronous loading.
 
-Apply **Handle missing skills** in `task-orchestration` as soon as the work
-is clear. For example, offer a missing EF Core specialist when investigating
-repeated queries. Skip that offer for a Blazor label change. Revisit the
-selection when a design question reveals a new dependency.
+Check the selected skills before the work they support. Include Matt
+Pocock’s specialists, such as `grilling` for a design interview, only
+when that work is needed. Apply the same rule to .NET checks and Aspire
+lifecycle work. A repeated EF Core query merits a query specialist.
+A Blazor label change alone needs neither EF Core nor Aspire.
 
 Use the smallest workflow that answers the question in front of you. For a
 hard-to-reproduce failure, use `diagnosing-bugs` to find a reliable check.

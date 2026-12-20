@@ -1,5 +1,11 @@
 # Bipin Paul’s Engineering Skills
 
+> **Before you start**, [install this plugin](#install) for the workflows
+> and shared skills. For the full workflow, install
+> [Andrej Karpathy’s guidelines and Matt Pocock’s skills](#core-recommendations)
+> separately. Add [.NET or Aspire skills](#technology-specific-recommendations)
+> only for tasks that use them.
+
 Seven portable [Agent Skills](https://agentskills.io) for working through a
 software change, from the first design question to a reviewed local diff.
 Use one skill directly or follow the [feature workflow](#from-a-feature-idea-to-reviewed-code).
@@ -30,9 +36,7 @@ Use engineering-guidelines to discuss adding retries to an invoice export.
 What would we need to check to prevent duplicate deliveries?
 ```
 
-For the full workflow, see the [core recommendations](#core-recommendations).
-Add [technology-specific skills](#technology-specific-recommendations) and
-[external tools](#external-tooling) only for work that uses them.
+For tasks that use a CLI, SDK or IDE, check the [external tools](#external-tooling).
 
 ### Claude Code and Claude Desktop
 
@@ -288,16 +292,25 @@ matched zero tests needs investigation.
 
 ### When a skill is missing
 
-The agent [checks relevant skills during planning](skills/misc/task-orchestration/SKILL.md#handle-missing-skills).
-If a specialist would materially help, the agent verifies the plugin and
-its source, then groups install and enable options into one question.
-For example, a slow invoice query might call for installing `dotnet-data`
-and enabling an already installed `dotnet-diag`. A label edit needs neither.
+A loaded workflow [checks the skills it needs](skills/misc/task-orchestration/SKILL.md#handle-missing-skills)
+before the affected step. If one is unavailable, the agent names it,
+explains why it matters and gives a verified command or setup link when
+available. For example, in Codex with the .NET marketplace already configured
+you might see this message.
 
-You can approve all, select individual plugins or skip them. The agent
-uses only the permissions you give it, remembers your choice for the task
-and keeps working where possible. If a required check cannot run, it
-explains what remains blocked.
+> I’m missing `optimizing-ef-core-queries` for the invoice query review.
+> Install the `dotnet-data` plugin from `dotnet/skills` with
+> `codex plugin add dotnet-data@dotnet-agent-skills`. I can still check
+> the generated SQL against the project’s existing tests.
+
+If a plugin is disabled, the agent explains how to enable it. It groups
+verified options into one question and waits for your approval before
+changing anything in your setup. You can approve all, select individual
+plugins or skip them. The agent remembers your choice for the task and
+explains any blocked check. A label edit won’t trigger a database plugin offer.
+
+These notices come from the instructions in a loaded skill. If the entry
+skill itself is missing from your agent, start with [installation](#install).
 
 ### From a feature idea to reviewed code
 

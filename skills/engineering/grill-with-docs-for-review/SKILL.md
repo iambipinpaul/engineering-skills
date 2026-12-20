@@ -11,8 +11,12 @@ documentation is part of the work.
 
 ## Load the workflow and context
 
-Use `engineering-guidelines` and its shared `task-orchestration` policy. If
-either skill is already active, continue with its decisions and current task.
+Use `engineering-guidelines` for design checks and `task-orchestration`
+for execution. Reuse active guidance and settled decisions.
+If either skill is unavailable, use the other’s guidance to report it.
+If both are unavailable, name them once up front, explain their roles
+and link [Bipin Paul’s plugin setup](https://github.com/iAmBipinPaul/engineering-skills#install)
+for missing copies. Continue the review with the steps below where possible.
 
 Read the plan, prior decisions, repository instructions, and existing domain
 documents. A plain task description is enough to start. If the project uses
