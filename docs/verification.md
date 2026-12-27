@@ -19,11 +19,16 @@ Blazor HTML rendering. No running database or browser is needed.
 dotnet test tests/dotnet/InvoiceChecks.csproj
 ```
 
+For interactive checks, run the separate [Blazor and Radzen example](../skills/engineering/dotnet-browser-testing/references/setup.md).
+Inspect the assertions and screenshots. Use the [workflow scenarios](../tests/workflow-scenarios.md)
+to check how the agent handles a failed assertion, an unavailable browser
+feature and an app the user already started.
+
 ## Layout
 
-The seven skills follow the [Agent Skills specification](https://agentskills.io/specification).
+The eight skills follow the [Agent Skills specification](https://agentskills.io/specification).
 
-The five skills under `skills/engineering/` and two under `skills/misc/`
+The six skills under `skills/engineering/` and two under `skills/misc/`
 share the same source across hosts. Keep each skill’s supporting files in
 its own `references/` directory. The [readability research](research/human-first-code-skills.md)
 explains the rationale behind the guidance.

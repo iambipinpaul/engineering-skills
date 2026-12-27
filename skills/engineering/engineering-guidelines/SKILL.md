@@ -125,6 +125,10 @@ rarely needs a database or deployment review.
 - For EF Core access, a .NET performance question or .NET test work, use
   [.NET data, performance and testing](references/dotnet-quality.md) to
   choose a specialist and the evidence needed.
+- For .NET UI interactions, navigation, layout or browser-dependent bugs,
+  use [dotnet-browser-testing](../dotnet-browser-testing/SKILL.md) to choose
+  a check. Keep existing test requirements and permissions. Skip browser
+  runs when the change needs no browser evidence.
 - For permissions, ownership, tenant boundaries, user input or sensitive
   data, follow the [security review](references/security-review.md) through
   the server operation, including a denied case.

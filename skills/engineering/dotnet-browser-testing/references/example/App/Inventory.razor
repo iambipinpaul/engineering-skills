@@ -1,0 +1,61 @@
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+@using Radzen
+@using Radzen.Blazor
+
+<main id="inventory">
+    <h1>Inventory</h1>
+    <RadzenDataGrid @ref="grid" TItem="Item" Data="@items">
+        <Columns>
+            <RadzenDataGridColumn TItem="Item" Property="Name" Title="Office supplies" />
+        </Columns>
+    </RadzenDataGrid>
+    <p role="status" id="counts">Edits: @edits · Refreshes: @refreshes</p>
+    <RadzenButton id="edit" Text="@($"Edit {items[0].Name}")" Click="Open" Disabled="@(draft is not null)" />
+
+    @if (draft is not null)
+    {
+        <section role="dialog" aria-label="Edit item">
+            <h2>Rename @items[0].Name</h2>
+            <EditForm Model="@draft" OnValidSubmit="SaveAsync">
+                <DataAnnotationsValidator />
+                <label for="name">Name</label>
+                <input id="name" @bind="draft.Name" @bind:event="oninput" />
+                <ValidationMessage For="() => draft.Name" role="alert" />
+                <RadzenButton id="save" ButtonType="ButtonType.Submit" Text="Save" />
+                <button type="button" @onclick="() => draft = null">Cancel</button>
+            </EditForm>
+        </section>
+    }
+</main>
+
+@code {
+    private readonly Item[] items = [new() { Name = "Book" }, new() { Name = "Pen" }];
+    private RadzenDataGrid<Item> grid = default!;
+    private Item? draft;
+    private int edits;
+    private int refreshes;
+
+    private void Open() => draft = new Item();
+
+    private async Task SaveAsync()
+    {
+        items[0] = draft!;
+        edits++;
+        draft = null;
+        await RefreshGridAsync();
+    }
+
+    private async Task RefreshGridAsync()
+    {
+        await grid.Reload();
+        refreshes++;
+    }
+
+    private sealed class Item
+    {
+        [Required(ErrorMessage = "Name is required")]
+        public string Name { get; set; } = "";
+    }
+}

@@ -1,8 +1,8 @@
 # Installation and updates
 
 Choose one method for your agent. The `bipinpaul-engineering-skills`
-plugin includes all seven [Agent Skills](https://agentskills.io) and their
-references. Six work across compatible agents. Only `update-codex-skills`
+plugin includes all eight [Agent Skills](https://agentskills.io) and their
+references. Seven work across compatible agents. Only `update-codex-skills`
 requires the Codex CLI. [Other skills and tools](dependencies.md) are separate.
 
 [Codex](#openai-codex) · [Claude Code](#claude-code-and-github-copilot-cli) ·
@@ -78,12 +78,15 @@ Copy individual folders from `skills/engineering/` and `skills/misc/`
 into your [agent’s skills directory](https://agentskills.io/clients).
 Keep each `SKILL.md` with its supporting files. Include `task-orchestration`
 with every workflow, `engineering-guidelines` for software work and
-`grill-with-docs-for-review` for automatic design checks.
+`grill-with-docs-for-review` for automatic design checks. For .NET UI checks,
+copy `dotnet-browser-testing` with its entire `references/example/` folder.
 
 ## Check the installation
 
 Start a fresh session. Look for `engineering-guidelines` in the skill
 picker or ask your agent to [try the invoice example](../README.md#try-it).
+For browser checks, confirm `dotnet-browser-testing` appears and follow the
+[Blazor example setup](../skills/engineering/dotnet-browser-testing/references/setup.md).
 If you selected individual folders, check the shared skills listed under
 [manual install](#manual-install). If a workflow reports a missing specialist,
 follow the [setup guide](dependencies.md#when-a-skill-is-missing).

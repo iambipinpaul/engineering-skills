@@ -133,6 +133,12 @@ For .NET verification and subsequent standalone or Aspire execution, follow
 the .NET build/run reference linked from `engineering-guidelines`. Resolve the
 skill by name and pass that build routing to workers and supporting skills.
 
+When verification depends on a running .NET UI, use
+[dotnet-browser-testing](../dotnet-browser-testing/SKILL.md) within those
+permissions. Keep the project's unit, bUnit, integration and required
+end-to-end tests. Include the engine, actions, observed results, sanitized
+screenshots and any remaining native or manual checks in the review guide.
+
 Confirm the intended tests actually ran for each required target. A successful
 command with zero matching tests leaves verification incomplete. Correct the
 filter or target and rerun before reporting a pass. Report the affected

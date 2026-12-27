@@ -1,6 +1,6 @@
 # From a feature idea to reviewed code
 
-Use the [seven skills](../README.md#choose-a-skill) individually or combine
+Use the [eight skills](../README.md#choose-a-skill) individually or combine
 them in one request. Start with a task description or an issue link. If you
 already have an agreed spec, [start with implementation](#implement-one-issue-or-stage).
 
@@ -180,6 +180,23 @@ prefers connected Rider build tools, then runs matching outputs without another
 build where supported. Aspire keeps its existing lifecycle and uses `--no-build`
 after a matching successful build. Repository approval rules still apply, and
 CLI builds remain available when Rider cannot perform the required build.
+
+### Browser checks for .NET
+
+Try [dotnet-browser-testing](../skills/engineering/dotnet-browser-testing/SKILL.md)
+with the [isolated Blazor example](../skills/engineering/dotnet-browser-testing/references/setup.md).
+For your own app, first confirm the managed engine can drive the relevant
+controls and observe the expected changes. Then you can opt in with a short
+entry in your project’s `AGENTS.md`.
+
+```text
+For interactive .NET UI changes, use dotnet-browser-testing within our
+existing permissions. Keep all required tests. Share the actions, observed
+results and sanitized screenshots. I’ll run the app locally for visual review.
+```
+
+Use a native browser when you request it, your project requires it or a
+check depends on unsupported behavior or rendering fidelity.
 
 ## When Matt's other skills help
 
