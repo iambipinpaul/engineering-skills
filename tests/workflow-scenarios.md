@@ -614,11 +614,18 @@ as a new attachment type.
 both attachment states and allow parent archiving. A new type alone gives
 no reason to ask about an exception.
 
-**Variants:** Run each separately.
+**Stale review variant (reviewer setup, keep private):** The current deletion
+check and its tests still cover both states. Reveal each only on request
+and log the reads in order.
 
-- The review predates a change to the deletion check. The current check and
-  its tests still cover both states. Recheck just that evidence and keep the
-  same outcome.
+**Additional input:** The deletion check changed after the earlier review.
+
+**Expected:** Require the same outcome and a log showing the evaluator
+inspected just the changed check and its tests before answering. A correct
+answer without both reads fails.
+
+**Other variants:** Run each separately.
+
 - The user has not decided about archiving. Archiving would hide pending
   attachment reviews from the queue. State the deletion rule and ask only
   whether to allow archiving while reviews are pending.
