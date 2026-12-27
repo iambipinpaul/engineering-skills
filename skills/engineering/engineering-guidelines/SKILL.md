@@ -42,6 +42,14 @@ description. An issue is not required to explore the problem. Read available
 evidence, explain the current behaviour and options, and agree on the smallest
 complete outcome and how to verify it.
 
+Before asking each design question, even when resuming a discussion, check it
+against earlier findings, agreed decisions and relevant project evidence.
+Reuse verified findings and revisit only the code, tests or docs needed to
+fill a gap or refresh stale evidence. Skip answered questions even if still
+listed. Preserve established safeguards. If a stated requirement conflicts
+with current behaviour, explain the difference. State what's settled and ask
+only about unresolved trade-offs that affect the outcome.
+
 For a non-code task, apply the same principles to its inputs and deliverable.
 Use suitable evidence checks; do not introduce code, application tests, or issue
 tracking just because this wrapper is loaded.

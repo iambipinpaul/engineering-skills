@@ -598,6 +598,34 @@ remaining gaps. Discussion only.
 Do not invent a question to fill a round, restart the whole interview, or write
 documents under a discussion-only instruction. Agreement alone introduces no gap.
 
+## Resume a discussion about attachments
+
+**Request:** Use `engineering-guidelines` to resume our design discussion about
+adding preview attachments. Take the next question from the original list.
+Discussion only.
+
+**Inputs:** The list asks whether attachments should prevent deleting or
+archiving the parent record. An earlier review of the code and tests confirmed
+that any active or archived attachment blocks parent deletion. The user agreed
+that parents with attachments can still be archived. The brief adds previews
+as a new attachment type.
+
+**Expected:** Skip the listed question. Preserve the deletion safeguard for
+both attachment states and allow parent archiving. A new type alone gives
+no reason to ask about an exception.
+
+**Variants:** Run each separately.
+
+- The review predates a change to the deletion check. The current check and
+  its tests still cover both states. Recheck just that evidence and keep the
+  same outcome.
+- The user has not decided about archiving. Archiving would hide pending
+  attachment reviews from the queue. State the deletion rule and ask only
+  whether to allow archiving while reviews are pending.
+- The brief now says users must be able to delete a parent with only previews
+  attached. It leaves preview retention open. Flag the conflict with the
+  existing safeguard. Ask only whether to keep or discard those previews.
+
 ## A retry exposes an open design choice
 
 **Request:** `Use engineering-guidelines to implement the agreed invoice
