@@ -5,3 +5,5 @@ Thumbs.db
 /tests/dotnet/bin/
 /tests/dotnet/obj/
 /tests/dotnet/TestResults/
+/skills/engineering/dotnet-browser-testing/references/example/*/bin/
+/skills/engineering/dotnet-browser-testing/references/example/*/obj/

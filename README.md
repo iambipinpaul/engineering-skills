@@ -6,7 +6,7 @@ design choice, write a spec or implement and test an agreed change.
 
 > **Before you start**
 >
-> [Install the plugin](#install) to get all seven skills. You can try it on its own.
+> [Install the plugin](#install) to get all eight skills. You can try it on its own.
 > For the full workflow, we recommend
 > [Andrej Karpathy’s guidelines and Matt Pocock’s skills](docs/dependencies.md#core-recommendations).
 > [.NET and Aspire skills](docs/dependencies.md#technology-specific-recommendations)
@@ -58,6 +58,7 @@ Start at the step you need. An agreed issue can go straight to implementation.
 | [spec-to-existing-issue](skills/engineering/spec-to-existing-issue/SKILL.md) | Draft a spec or update an issue with agreed decisions. |
 | [tickets-to-existing-spec](skills/engineering/tickets-to-existing-spec/SKILL.md) | Propose smaller stages for approval. *Optional.* |
 | [implement-for-local-review](skills/engineering/implement-for-local-review/SKILL.md) | Implement and verify one issue or stage. |
+| [dotnet-browser-testing](skills/engineering/dotnet-browser-testing/SKILL.md) | Exercise a running .NET UI and capture screenshots. Try the [Blazor example](skills/engineering/dotnet-browser-testing/references/setup.md) without Chromium. |
 
 **Local review** · Changes stay unstaged and uncommitted. Ask explicitly
 to commit, push or start another stage.

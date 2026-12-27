@@ -91,6 +91,19 @@ For Aspire, the `aspire` plugin provides lifecycle guidance. The
 uses the project’s AppHost instructions when the lifecycle skill is missing.
 See [external tooling](#external-tooling) to install the Aspire CLI.
 
+### Browser checks for .NET
+
+The main plugin includes [dotnet-browser-testing](../skills/engineering/dotnet-browser-testing/SKILL.md).
+Its [Blazor and Radzen example](../skills/engineering/dotnet-browser-testing/references/setup.md)
+uses the .NET 11 SDK and NuGet packages for a separate C# browser host.
+The host runs Meziantou WebPlatform with managed WebAssembly. It needs
+no Node.js, Playwright, Chromium or database. Keep browser packages out of
+the app.
+
+Optionally, use Matt Pocock’s `diagnosing-bugs` to isolate a failure.
+The `dotnet-test` plugin’s `test-authoring` can turn a reproduction into
+a regression test and `test-evidence` can check whether it catches the defect.
+
 ## External tooling
 
 Check the target project’s instructions and existing installations first.
